@@ -19,7 +19,7 @@
 <style>
 /* ============================================================
    DWG NO. AF-2029 · REV F — "THE DIGITAL TWIN"
-   The machine described by drawing.html (REV F).
+   The 3D digital twin of the AF-2029 drawing package (REV F).
    ============================================================ */
 :root{
   --paper:#F7F5EC; --paper-2:#EFECE0; --ink:#191913; --ink-2:#5E5D50;
@@ -247,9 +247,9 @@ dialog#appendix::backdrop{background:rgba(20,20,15,.55);}
       <p style="font-size:10px;letter-spacing:.2em;color:var(--red);font-weight:600;margin-bottom:14px;">
         AF-2029 · REV F</p>
       <p>This machine is driven by JavaScript and WebGL, both of which are switched off or unavailable.</p>
-      <p style="margin-top:16px;"><a href="drawing.html" style="color:var(--red);font-weight:600;">
-        OPEN THE 2D DRAWING PACKAGE INSTEAD →</a><br>
-        <span style="color:var(--ink-2);font-size:11px;">It carries a plain-text copy of every sheet.</span></p>
+      <p style="margin-top:16px;"><a href="index.html" style="color:var(--red);font-weight:600;">
+        GO TO THE MAIN SITE INSTEAD →</a><br>
+        <span style="color:var(--ink-2);font-size:11px;">Every project in plain HTML — no WebGL needed.</span></p>
       <p style="margin-top:16px;font-size:11px;color:var(--ink-2);">
         AHMED FARAZ · <a href="mailto:ahmedfarazpro@gmail.com" style="color:inherit;">ahmedfarazpro@gmail.com</a><br>
         <a href="https://www.linkedin.com/in/ahmedfarazuoft/" style="color:inherit;">linkedin.com/in/ahmedfarazuoft</a></p>
@@ -274,7 +274,6 @@ dialog#appendix::backdrop{background:rgba(20,20,15,.55);}
     <button data-st="3">S4 · QA RACK</button>
     <button data-st="4">S5 · TERMINAL</button>
     <a href="index.html" title="Back to the main site">← MAIN SITE</a>
-  <a href="drawing.html" title="2D drawing package (REV F)">2D DWG →</a>
   </nav>
   <div class="mediaswitch">
     <span>MEDIA</span>
@@ -316,7 +315,7 @@ dialog#appendix::backdrop{background:rgba(20,20,15,.55);}
     <div class="ro-row">
       <button class="idx-btn" id="ex-prev" aria-label="Previous appointment">◀</button>
       <button class="idx-btn" id="ex-next" aria-label="Next appointment">▶</button>
-      <a class="open-dwg" id="ex-link" href="drawing.html#service" style="display:none;">OPEN SERVICE RECORD →</a>
+      <a class="open-dwg" id="ex-link" href="index.html#experience" style="display:none;">OPEN SERVICE RECORD →</a>
     </div>
   </div>
 </aside>
@@ -333,7 +332,7 @@ dialog#appendix::backdrop{background:rgba(20,20,15,.55);}
     <div class="ro-row">
       <button class="idx-btn" id="ro-prev" aria-label="Previous item">◀</button>
       <button class="idx-btn" id="ro-next" aria-label="Next item">▶</button>
-      <a class="open-dwg" id="ro-link" href="drawing.html#bom" style="display:none;">OPEN DETAIL DWG →</a>
+      <a class="open-dwg" id="ro-link" href="index.html#work" style="display:none;">OPEN DETAIL DWG →</a>
     </div>
   </div>
 </aside>
@@ -354,7 +353,7 @@ dialog#appendix::backdrop{background:rgba(20,20,15,.55);}
 <button id="skip">SKIP PLOT ⏎</button>
 <div id="plotting">PLOTTING WORLD…</div>
 
-<div id="nogl"><p>THIS MACHINE REQUIRES WEBGL.<br><br><a href="drawing.html">OPEN THE 2D DRAWING PACKAGE (REV F) INSTEAD →</a></p></div>
+<div id="nogl"><p>THIS MACHINE REQUIRES WEBGL.<br><br><a href="index.html">GO TO THE MAIN SITE INSTEAD →</a></p></div>
 
 <dialog id="appendix">
   <div class="apx-head">
@@ -1827,7 +1826,7 @@ function handleClick(e){
     if(curStation!==1) gotoStation(1);
   }
   else if(u.cert){ openAppendix(u.certIndex); }
-  else if(p.obj===sheet){ AFSound.paper(); window.open('drawing.html','_self'); }
+  else if(p.obj===sheet){ AFSound.paper(); window.open('index.html','_self'); }
   else if(u.isTerminal){ gotoStation(3); }
 }
 
@@ -1866,7 +1865,7 @@ const CMDS={
   linkedin    open linkedin profile
   media       toggle vellum / ozalid
   audio       toggle machine sound
-  2d          open the 2D drawing package (REV F)
+  site        return to the main site
   clear       clear terminal`);},
   whoami(){conPrint("AHMED FARAZ — MECH ENG STUDENT, UNIVERSITY OF TORONTO (2T9). DEAN'S LIST. UTFR · UTSM.");},
   ls(){conPrint('S1 OPERATOR   S2 SERVICE-RECORD   S3 PART-MAGAZINE   S4 QA-RACK   S5 TERMINAL');},
@@ -1876,7 +1875,7 @@ const CMDS={
   linkedin(){window.open('https://www.linkedin.com/in/ahmedfarazuoft/','_blank');conPrint('<span class="dim">opening linkedin ↗</span>');},
   media(){setMedia(MEDIA==='vellum'?'ozalid':'vellum');},
   audio(){const v=toggleAudio();conPrint('<span class="dim">machine audio '+(v?'on':'off')+' — synthesised, no audio files</span>');},
-  '2d'(){window.open('drawing.html','_self');},
+  site(){window.open('index.html','_self');},
   clear(){conOut.innerHTML='';}
 };
 conIn.addEventListener('keydown', e=>{
