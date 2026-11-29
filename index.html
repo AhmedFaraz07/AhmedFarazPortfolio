@@ -363,12 +363,12 @@ setMedia(document.documentElement.dataset.media==='ozalid'?'ozalid':'vellum');
    and shaft whir is built from one noise buffer and an
    oscillator, so nothing is downloaded and the pitch can follow
    the physics directly instead of triggering a canned clip.
-   Silent until the operator switches it on; remembered per browser.
+   On by default; switched off from the panel and remembered per browser.
    ============================================================ */
 const AFSound = (function(){
   const AC = window.AudioContext || window.webkitAudioContext;
   let ctx=null, bus=null, noise=null, whir=null, on=false, lastRatchet=-1;
-  try{ on = localStorage.getItem('af-audio') === 'on'; }catch(e){}
+  try{ on = localStorage.getItem('af-audio') !== 'off'; }catch(e){ on = true; }
 
   function init(){
     if(ctx || !AC) return;
