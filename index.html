@@ -65,7 +65,6 @@ h2.sec{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-siz
   letter-spacing:-.01em;border-bottom:2px solid var(--ink);padding-bottom:9px;margin:46px 0 6px;
   display:flex;align-items:baseline;justify-content:space-between;gap:14px;}
 h2.sec span{font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.16em;color:var(--ink-2);}
-.secnote{font-size:12px;color:var(--ink-2);margin:10px 0 22px;max-width:70ch;}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;}
 .card{border:2px solid var(--ink);background:var(--white-frame);display:flex;flex-direction:column;
   transition:transform .14s, box-shadow .14s;}
@@ -77,7 +76,6 @@ h2.sec span{font-family:var(--mono);font-size:10px;font-weight:400;letter-spacin
 .noimg{display:flex;align-items:center;justify-content:center;height:100%;font-size:10px;letter-spacing:.16em;color:var(--ink-2);}
 .card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:7px;flex:1;}
 .card-top{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.14em;color:var(--ink-2);}
-.st.rel{color:var(--ink-2);} .st.pre{color:var(--red);}
 .card h3{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:17px;line-height:1.08;}
 .chip{display:inline-block;margin-left:8px;border:1px solid var(--red);color:var(--red);font-family:var(--mono);
   font-size:8px;font-weight:600;letter-spacing:.14em;padding:1px 5px;vertical-align:middle;white-space:nowrap;}
@@ -158,7 +156,7 @@ footer{border-top:2px solid var(--ink);margin-top:50px;padding-top:14px;display:
  </div>
  <figure class="portrait">
    <img src="ahmed-uoft.jpg" alt="Ahmed Faraz outside Communications House, University of Toronto" width="900" height="990">
-   <figcaption><span>A. FARAZ</span><span>67 COLLEGE ST &middot; U OF T</span></figcaption>
+   <figcaption><span>A. FARAZ</span><span>U OF T</span></figcaption>
  </figure>
 </header>
 <h2 class="sec" id="experience">EXPERIENCE <span>4 RECORDS</span></h2>
@@ -202,12 +200,11 @@ footer{border-top:2px solid var(--ink);margin-top:50px;padding-top:14px;display:
 </div>
 
 <h2 class="sec" id="work">SELECTED WORK <span>11 ITEMS &middot; AF-001 &hellip; AF-011</span></h2>
-<p class="secnote">Every project, its spec and its status on one page. Open any card for the full detail sheet.</p>
 <div class="grid">
       <a class="card star" href="ut27.html">
         <div class="card-thumb"><img src="ut27-pack-section.jpg" alt="UT27 High-Voltage Battery Enclosure" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-top"><span class="ref">AF-001</span><span class="st rel">IN MANUFACTURE</span></div>
+          <div class="card-top"><span class="ref">AF-001</span></div>
           <h3>UT27 HV BATTERY ENCLOSURE<span class="chip">&#9733; STAR PART</span></h3>
           <p class="desc">Sole-owned design of the high-voltage battery enclosure for UTFR's UT27 — materials, thermal, electrical isolation and structure inside one fixed envelope.</p>
           <span class="go">OPEN DETAIL DWG &rarr;</span>
@@ -216,7 +213,7 @@ footer{border-top:2px solid var(--ink);margin-top:50px;padding-top:14px;display:
       <a class="card" href="hijra.html">
         <div class="card-thumb"><img src="hijra-robot-top.jpg" alt="Highly Intuitive Jointed Robotic Assistant" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-top"><span class="ref">AF-002</span><span class="st rel">RELEASED</span></div>
+          <div class="card-top"><span class="ref">AF-002</span></div>
           <h3>HIJRA</h3>
           <p class="expand">Highly Intuitive Jointed Robotic Assistant</p>
           <p class="desc">Voice-controlled assistive robot that retrieves and delivers objects across a room for users with limited mobility.</p>
@@ -226,7 +223,7 @@ footer{border-top:2px solid var(--ink);margin-top:50px;padding-top:14px;display:
       <a class="card" href="scd.html">
         <div class="card-thumb"><img src="SCDCHAMBER.jpg" alt="Supercritical CO₂ Drying Apparatus" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-top"><span class="ref">AF-003</span><span class="st rel">RELEASED</span></div>
+          <div class="card-top"><span class="ref">AF-003</span></div>
           <h3>SUPERCRITICAL CO₂ DRYING APPARATUS</h3>
           <p class="desc">Lab-built pressure vessel for drying polyimide aerogels without collapsing their pore structure.</p>
           <span class="go">OPEN DETAIL DWG &rarr;</span>
@@ -235,7 +232,7 @@ footer{border-top:2px solid var(--ink);margin-top:50px;padding-top:14px;display:
       <a class="card" href="tsmart-research.html">
         <div class="card-thumb"><img src="cnf-compounder.jpg" alt="TSMART — Polymer Composites, Aerogels and Thermal Characterisation" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-top"><span class="ref">AF-004</span><span class="st rel">ACTIVE</span></div>
+          <div class="card-top"><span class="ref">AF-004</span></div>
           <h3>TSMART MATERIALS RESEARCH</h3>
           <p class="expand">Toronto Smart Materials and Structures</p>
           <p class="desc">Industry-partnered materials research — a four-point carbon-nanofiber composite series and polyimide aerogels developed as lithium-ion pack thermal barriers.</p>
@@ -245,7 +242,7 @@ footer{border-top:2px solid var(--ink);margin-top:50px;padding-top:14px;display:
       <a class="card" href="raidio.html">
         <div class="card-thumb"><img src="RAIDIOTHUMBNAIL.PNG" alt="RAIDIO — Radio-Vision AI" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-top"><span class="ref">AF-005</span><span class="st rel">RELEASED</span></div>
+          <div class="card-top"><span class="ref">AF-005</span></div>
           <h3>R<span class="hl">AI</span>DIO</h3>
           <p class="desc">Offline AI access for remote communities — encodes images into audio for transmission over standard radio, no internet required.</p>
           <span class="go">OPEN DETAIL DWG &rarr;</span>
@@ -254,7 +251,7 @@ footer{border-top:2px solid var(--ink);margin-top:50px;padding-top:14px;display:
       <a class="card" href="faceguard.html">
         <div class="card-thumb"><img src="1771220731975.jpeg" alt="FaceGuard" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-top"><span class="ref">AF-006</span><span class="st rel">RELEASED</span></div>
+          <div class="card-top"><span class="ref">AF-006</span></div>
           <h3>FACEGUARD</h3>
           <p class="desc">Arduino-based multi-sensor hazard hub classifying environmental risk into three real-time alert levels.</p>
           <span class="go">OPEN DETAIL DWG &rarr;</span>
@@ -263,7 +260,7 @@ footer{border-top:2px solid var(--ink);margin-top:50px;padding-top:14px;display:
       <a class="card" href="triggerpredict.html">
         <div class="card-thumb"><img src="image_690bba.png" alt="TriggerPredict CDSS" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-top"><span class="ref">AF-007</span><span class="st rel">RELEASED</span></div>
+          <div class="card-top"><span class="ref">AF-007</span></div>
           <h3>TRIGGERPREDICT CDSS</h3>
           <p class="desc">Clinical Decision Support Software developed to optimize IVF trigger shot timing for Mount Sinai Fertility.</p>
           <span class="go">OPEN DETAIL DWG &rarr;</span>
@@ -272,7 +269,7 @@ footer{border-top:2px solid var(--ink);margin-top:50px;padding-top:14px;display:
       <a class="card" href="chassis.html">
         <div class="card-thumb"><img src="chassis_dynoi.jpeg" alt="Chassis Dynamometer" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-top"><span class="ref">AF-008</span><span class="st rel">RELEASED</span></div>
+          <div class="card-top"><span class="ref">AF-008</span></div>
           <h3>CHASSIS DYNAMOMETER</h3>
           <p class="desc">Redesigned and manufactured the 2026 prototype vehicle dynamometer for UTSM prototype vehicles.</p>
           <span class="go">OPEN DETAIL DWG &rarr;</span>
@@ -281,7 +278,7 @@ footer{border-top:2px solid var(--ink);margin-top:50px;padding-top:14px;display:
       <a class="card" href="mount.html">
         <div class="card-thumb"><img src="mount-fea-deformation.png" alt="UTSM Back Wheel Mount" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-top"><span class="ref">AF-009</span><span class="st rel">RELEASED</span></div>
+          <div class="card-top"><span class="ref">AF-009</span></div>
           <h3>UTSM BACK WHEEL MOUNT</h3>
           <p class="desc">Reverse-engineered mount taken through stress-constrained optimisation to half its mass.</p>
           <span class="go">OPEN DETAIL DWG &rarr;</span>
@@ -290,7 +287,7 @@ footer{border-top:2px solid var(--ink);margin-top:50px;padding-top:14px;display:
       <a class="card" href="gearbox.html">
         <div class="card-thumb"><img src="gearbox-iso.jpg" alt="12.25:1 Coaxial Reduction Gearbox" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-top"><span class="ref">AF-010</span><span class="st rel">RELEASED</span></div>
+          <div class="card-top"><span class="ref">AF-010</span></div>
           <h3>12.25:1 COAXIAL GEARBOX</h3>
           <p class="desc">Two-stage 14:49 spur reduction whose output returns to the input axis, designed against a six-hour print budget and built in PLA.</p>
           <span class="go">OPEN DETAIL DWG &rarr;</span>
@@ -299,7 +296,7 @@ footer{border-top:2px solid var(--ink);margin-top:50px;padding-top:14px;display:
       <a class="card" href="sumo.html">
         <div class="card-thumb"><img src="sumo-iso.jpg" alt="UTRA Mini-Sumo Robot Chassis" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-top"><span class="ref">AF-011</span><span class="st rel">RELEASED</span></div>
+          <div class="card-top"><span class="ref">AF-011</span></div>
           <h3>UTRA SUMO ROBOT CHASSIS</h3>
           <p class="desc">Chassis design and assembly for a 100 x 100 mm competition sumo robot — printed PLA shell, front wedge and a vertically stacked electronics bay.</p>
           <span class="go">OPEN DETAIL DWG &rarr;</span>
