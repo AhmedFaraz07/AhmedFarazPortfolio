@@ -70,8 +70,8 @@ section.sheet{position:relative;border:1px solid var(--ink);margin-bottom:56px;b
 .sheet-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);padding:8px 16px;font-size:11px;letter-spacing:.14em;color:var(--ink-2);}
 .sheet-head b{color:var(--ink);font-weight:600;}
 .sheet-body{position:relative;padding:32px;}
-.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--red);font-weight:600;}
-.giant{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(34px,6vw,76px);line-height:.95;margin:8px 0 14px;}
+.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--red);font-weight:600;}
+.giant{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(40px,7vw,92px);line-height:.92;letter-spacing:-.012em;margin:10px 0 16px;}
 .meta-strip{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--ink);margin:24px 0 34px;font-size:11px;}
 .meta-cell{padding:9px 16px;border-right:1px solid var(--faint);text-transform:uppercase;letter-spacing:.06em;}
 .meta-cell small{display:block;font-size:9px;letter-spacing:.16em;color:var(--ink-2);}
@@ -144,6 +144,33 @@ footer{padding:0 40px 60px;max-width:1240px;margin:0 auto;font-size:10px;letter-
 .stamp{position:absolute;top:58px;right:34px;border:3px solid var(--red);color:var(--red);
   padding:6px 14px;font-weight:600;font-size:12px;letter-spacing:.2em;transform:rotate(6deg);
   text-transform:uppercase;z-index:3;background:var(--paper);}
+/* ---- lecture slideshow ---- */
+.deck{border:2px solid var(--ink);background:var(--white-frame);margin:22px 0 6px;}
+.deck-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;
+  border-bottom:1px solid var(--ink);padding:9px 12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);}
+.deck-head b{color:var(--ink);font-weight:600;}
+.deck-stage{position:relative;background:var(--paper-2);}
+.deck-stage img{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:var(--paper-2);}
+.deck-nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:54px;
+  border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-size:13px;line-height:1;
+  display:flex;align-items:center;justify-content:center;opacity:.72;transition:opacity .15s,background .15s;}
+.deck-nav:hover{opacity:1;background:var(--ink);color:var(--paper);}
+.deck-nav.prev{left:10px;} .deck-nav.next{right:10px;}
+.deck-nav[disabled]{opacity:.2;cursor:default;}
+.deck-bar{height:3px;background:var(--faint);}
+.deck-bar i{display:block;height:100%;background:var(--red);transition:width .18s;}
+.deck-rail{display:flex;gap:6px;overflow-x:auto;padding:9px 10px;border-top:1px solid var(--hair);scrollbar-width:thin;}
+.deck-rail button{flex:0 0 auto;width:62px;aspect-ratio:16/9;border:1px solid var(--hair);background:var(--paper-2);
+  padding:0;overflow:hidden;opacity:.55;transition:opacity .15s,border-color .15s;}
+.deck-rail button img{width:100%;height:100%;object-fit:cover;display:block;}
+.deck-rail button[aria-current="true"]{opacity:1;border:2px solid var(--red);}
+.deck-rail button:hover{opacity:1;}
+.deck-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;
+  border-top:1px solid var(--ink);padding:9px 12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);}
+.deck-foot a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:1px;}
+@media (max-width:720px){ .deck-nav{width:32px;height:46px;} .deck-rail button{width:50px;} }
+
+.starmark{color:var(--red);font-weight:600;letter-spacing:.16em;}
 .viewgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:26px 0;}
 .viewgrid .figframe{margin:0;}
 .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
@@ -200,8 +227,8 @@ footer{padding:0 40px 60px;max-width:1240px;margin:0 auto;font-size:10px;letter-
   <div class="sheet-head"><span><b>DETAIL DRAWING</b> — ITEM 1 · DWG REF AF-001</span><span>SCALE: NTS</span></div>
   <div class="sheet-body">
 
-    <p class="eyebrow">FORMULA SAE — UTFR UT27 · SOLE-OWNED SUBSYSTEM</p>
-    <h1 class="giant">UT27 HIGH-VOLTAGE<br>BATTERY ENCLOSURE</h1>
+    <p class="eyebrow">FORMULA SAE — UTFR UT27 · SOLE-OWNED SUBSYSTEM · <span class="starmark">&#9733; STAR PART</span></p>
+    <h1 class="giant">UT27 HIGH‑VOLTAGE<br>BATTERY ENCLOSURE</h1>
     <p class="lead">Sole-owned design of the high-voltage battery enclosure for UTFR’s UT27 — materials, thermal, electrical isolation and structure inside one fixed envelope.</p>
 
     <div class="meta-strip">
@@ -264,15 +291,35 @@ footer{padding:0 40px 60px;max-width:1240px;margin:0 auto;font-size:10px;letter-
     </div>
 
     <div class="note">
-      <div class="note-head"><span class="num">6</span><h2>Drawing Record</h2><span class="tag">PHOTO REF</span></div>
+
+    <div class="note">
+      <div class="note-head"><span class="num">6</span><h2>Lecture — PTM101 L2</h2><span class="tag">TEACHING</span></div>
+      <p>I wrote and delivered the powertrain-training lecture on the accumulator enclosure for UTFR — 35 slides taking new members from “what is a powertrain” through the rules that set the box’s shape, the crash loads, the thermal and mechanical choices, and the lessons UT26 left us. The deck is reproduced in full below.</p>
+      <div class="deck" id="deck">
+        <div class="deck-head"><span id="deck-cap">—</span><span><b id="deck-n">1</b> / 35</span></div>
+        <div class="deck-stage">
+          <img id="deck-img" alt="" decoding="async">
+          <button class="deck-nav prev" id="deck-prev" aria-label="Previous slide">&#9664;</button>
+          <button class="deck-nav next" id="deck-next" aria-label="Next slide">&#9654;</button>
+        </div>
+        <div class="deck-bar"><i id="deck-prog"></i></div>
+        <div class="deck-rail" id="deck-rail" role="tablist" aria-label="Slide thumbnails"></div>
+        <div class="deck-foot">
+          <span>&#8592; &#8594; TO STEP &middot; CLICK A THUMBNAIL</span>
+          <a href="lecture-l2/UT27-PTM101-L2-Accumulator-Enclosure.pdf" download>DOWNLOAD FULL DECK (PDF) &darr;</a>
+        </div>
+      </div>
+    </div>
+
+      <div class="note-head"><span class="num">7</span><h2>Drawing Record</h2><span class="tag">PHOTO REF</span></div>
       <div class="viewgrid">
         <div class="figframe">
-          <div data-slot="ut27iso" data-alt="UT27 battery enclosure isometric CAD render"></div>
-          <div class="vf-cap"><span><b>FIG. 1</b> — ISOMETRIC RENDER</span><span>CAD REF</span></div>
+          <div data-slot="ut27iso" data-alt="UT27 battery enclosure cutaway render showing eight module bays, cooling hole patches and the ancillary bay"></div>
+          <div class="vf-cap"><span><b>FIG. 1</b> — CUTAWAY · MODULE BAYS + ANCILLARY BAY</span><span>CAD REF</span></div>
         </div>
         <div class="figframe">
-          <div data-slot="ut27exploded" data-alt="Exploded view showing the enclosure layer stack"></div>
-          <div class="vf-cap"><span><b>FIG. 2</b> — EXPLODED · LAYER STACK</span><span>CAD REF</span></div>
+          <div data-slot="ut27exploded" data-alt="UT27 battery enclosure isometric render"></div>
+          <div class="vf-cap"><span><b>FIG. 2</b> — ISOMETRIC · PACK IN CARRIER</span><span>CAD REF</span></div>
         </div>
         <div class="figframe">
           <div data-slot="ut27section" data-alt="Section view showing vent routing"></div>
@@ -309,8 +356,61 @@ footer{padding:0 40px 60px;max-width:1240px;margin:0 auto;font-size:10px;letter-
 </footer>
 
 <script>
+/* ---------- lecture slideshow (PTM101 L2) ---------- */
+(function(){
+  const CAP = ["Title — the Accumulator Enclosure lecture","Objectives","What “powertrain” means","Where powertrain lives on the car","Stripping the car back · 1","Stripping the car back · 2","Stripping the car back · 3","Stripping the car back · 4","Stripping the car back · 5","Only one remains","The HV box","The inverters","The accumulator","Why the pack, not the cell, decides performance","Into the enclosure","What similarities do you see?","What the enclosure actually does — six jobs","Anatomy of our box","The rules that set the shape","Think about it — why eight modules and not five?","Loads: designing for a crash","Our box, why: rules + electrical","Our box, why: chassis","Big decision — installing from underneath","Think about it — lower and further back?","Our box, why: thermal","Think about it — how many cooling holes is enough?","Our box, why: mechanical","Detail — toleranced tab-and-slot joints","Composite vs. aluminium — why we switched","Design for the pit, not just the CAD","Think about it — pulling a module at 7 am at Michigan","How the box gets designed","Questions","Recommended resources"];
+  const file = i => 'lecture-l2/slide-' + String(i+1).padStart(2,'0') + '.jpg';
+  const deck = document.getElementById('deck');
+  if(!deck) return;
+  const img  = document.getElementById('deck-img');
+  const cap  = document.getElementById('deck-cap');
+  const num  = document.getElementById('deck-n');
+  const prog = document.getElementById('deck-prog');
+  const rail = document.getElementById('deck-rail');
+  const prev = document.getElementById('deck-prev');
+  const next = document.getElementById('deck-next');
+  let i = 0;
+
+  CAP.forEach((c,k)=>{
+    const b=document.createElement('button');
+    b.type='button'; b.title=(k+1)+'. '+c;
+    b.setAttribute('role','tab'); b.setAttribute('aria-label','Slide '+(k+1)+': '+c);
+    const t=document.createElement('img'); t.loading='lazy'; t.alt=''; t.src=file(k);
+    b.appendChild(t); b.addEventListener('click',()=>go(k)); rail.appendChild(b);
+  });
+  const thumbs = Array.from(rail.children);
+
+  function go(k){
+    i = (k + CAP.length) % CAP.length;
+    img.src = file(i); img.alt = 'Slide '+(i+1)+' — '+CAP[i];
+    cap.textContent = CAP[i];
+    num.textContent = i+1;
+    prog.style.width = ((i+1)/CAP.length*100).toFixed(2)+'%';
+    thumbs.forEach((b,k2)=> b.setAttribute('aria-current', k2===i ? 'true':'false'));
+    thumbs[i].scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
+    new Image().src = file((i+1)%CAP.length);   /* preload the next one */
+  }
+  prev.addEventListener('click',()=>go(i-1));
+  next.addEventListener('click',()=>go(i+1));
+  document.addEventListener('keydown', e=>{
+    if(e.target.closest('input,textarea')) return;
+    const r = deck.getBoundingClientRect();
+    if(r.bottom < 80 || r.top > innerHeight - 80) return;   /* only while the deck is on screen */
+    if(e.key==='ArrowLeft'){ e.preventDefault(); go(i-1); }
+    if(e.key==='ArrowRight'){ e.preventDefault(); go(i+1); }
+  });
+  let sx=null;
+  img.addEventListener('touchstart', e=>{ sx=e.touches[0].clientX; }, {passive:true});
+  img.addEventListener('touchend', e=>{
+    if(sx===null) return;
+    const dx = e.changedTouches[0].clientX - sx; sx=null;
+    if(Math.abs(dx) > 42) go(i + (dx<0?1:-1));
+  }, {passive:true});
+  go(0);
+})();
+
 /* IMAGE MANIFEST — edit filenames here. '' = white NO IMAGE REF slot. */
-const IMG = { ut27iso:'ut27-pack-iso.jpg', ut27exploded:'', ut27section:'', ut27fmea:'' };
+const IMG = { ut27iso:'ut27-pack-section.jpg', ut27exploded:'ut27-pack-iso.jpg', ut27section:'', ut27fmea:'' };
 
 function setMedia(m){
   document.documentElement.dataset.media = m;
