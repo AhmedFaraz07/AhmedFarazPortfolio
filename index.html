@@ -130,6 +130,33 @@ footer{border-top:2px solid var(--ink);margin-top:50px;padding-top:14px;display:
 @media (max-width:640px){ .grid,.explist,.certgrid{grid-template-columns:1fr;} .logo{width:66px;height:66px;} .topbar nav a:nth-child(n+2){display:none;}
   .topbar .dwgno{padding:0 9px;font-size:9.5px;} .topbar nav a{padding:0 9px;font-size:10px;}
   .mediasw{padding:0 6px;gap:4px;} .mediasw button{padding:3px 6px;font-size:9px;} }
+
+/* ---- phone: the work grid reads as a register, not a photo feed ---- */
+@media (max-width:640px){
+  .grid{gap:11px;}
+  /* every item but the lead becomes a row: thumb left, text right */
+  .card{flex-direction:row;align-items:stretch;min-height:112px;}
+  /* absolute fill: the photo's own aspect must not drive the card's height,
+     or a portrait shot makes a card half again as tall as its neighbour */
+  .card-thumb{flex:0 0 134px;aspect-ratio:auto;position:relative;
+    border-bottom:0;border-right:1px solid var(--ink);}
+  .card-thumb img{position:absolute;inset:0;}
+  .card-body{padding:10px 12px;gap:5px;}
+  .card h3{font-size:15px;}
+  .card .expand{font-size:9.5px;letter-spacing:.05em;margin-top:-2px;}
+  .card .desc{font-size:12px;line-height:1.5;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+  /* sits under the text, not pinned to the floor — no dead space in short cards */
+  .card .go{font-size:9px;letter-spacing:.14em;margin-top:1px;}
+  .card:hover{transform:none;box-shadow:none;}
+  .card:active{background:var(--paper-2);}
+  .card.star:hover{box-shadow:inset 4px 0 0 var(--red);}
+  /* the star part keeps the full-bleed render — it is the lead, not a row */
+  .card.star{flex-direction:column;}
+  .card.star .card-thumb{flex:0 0 auto;aspect-ratio:16/10;position:static;border-right:0;border-bottom:1px solid var(--ink);}
+  .card.star .card-thumb img{position:static;}
+  .card.star .desc{-webkit-line-clamp:4;}
+}
 </style>
 </head>
 <body>
