@@ -39,8 +39,6 @@ a{color:inherit;text-decoration:none;} img{display:block;max-width:100%;}
 .mediasw button{font-family:var(--mono);font-size:10px;letter-spacing:.1em;border:1px solid var(--hair);
   background:transparent;color:var(--ink-2);padding:3px 8px;cursor:pointer;}
 .mediasw button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
-.audiosw{margin-left:0;padding-left:0;}
-.audiosw button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff;}
 header.hero{padding:52px 0 34px;border-bottom:2px solid var(--ink);margin-bottom:34px;
   display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:44px;align-items:center;}
 .hero-text{min-width:0;}
@@ -139,7 +137,6 @@ footer{border-top:2px solid var(--ink);margin-top:50px;padding-top:14px;display:
   <span class="dwgno">AF-2029 &middot; REV G</span>
   <nav><a href="#experience">EXPERIENCE</a><a href="#work">WORK</a><a href="#certs">CERTIFICATIONS</a><a href="#contact">CONTACT</a></nav>
   <span class="mediasw"><button id="bv" aria-pressed="true">VELLUM</button><button id="bo" aria-pressed="false">OZALID</button></span>
-  <span class="mediasw audiosw"><button id="btn-audio" aria-pressed="false" title="Machine sound — synthesised, no audio files">AUDIO OFF</button></span>
 </div>
 <div class="wrap">
 <header class="hero">
@@ -151,7 +148,6 @@ footer{border-top:2px solid var(--ink);margin-top:50px;padding-top:14px;display:
     <a class="btn pri" href="ut27.html">&#9733; STAR PART &mdash; UT27 HV BATTERY ENCLOSURE &rarr;</a>
     <a class="btn" href="mailto:ahmedfarazpro@gmail.com">EMAIL</a>
     <a class="btn" href="https://www.linkedin.com/in/ahmedfarazuoft/">LINKEDIN</a>
-    <a class="btn alt" href="twin.html" title="The 3D digital twin">3D TWIN &#8599;</a>
   </div>
  </div>
  <figure class="portrait">
@@ -363,12 +359,12 @@ setMedia(document.documentElement.dataset.media==='ozalid'?'ozalid':'vellum');
    and shaft whir is built from one noise buffer and an
    oscillator, so nothing is downloaded and the pitch can follow
    the physics directly instead of triggering a canned clip.
-   On by default; switched off from the panel and remembered per browser.
+   Always on; it waits for the first gesture because browsers demand one.
    ============================================================ */
 const AFSound = (function(){
   const AC = window.AudioContext || window.webkitAudioContext;
   let ctx=null, bus=null, noise=null, whir=null, on=false, lastRatchet=-1;
-  try{ on = localStorage.getItem('af-audio') !== 'off'; }catch(e){ on = true; }
+  on = true;   /* always on: the page has no switch, so no stored 'off' can strand it */
 
   function init(){
     if(ctx || !AC) return;
@@ -497,15 +493,7 @@ const AFSound = (function(){
 
 
 (function(){
-  var btn = document.getElementById('btn-audio');
-  function paint(){
-    btn.textContent = AFSound.on ? 'AUDIO ON' : 'AUDIO OFF';
-    btn.setAttribute('aria-pressed', AFSound.on ? 'true' : 'false');
-  }
-  btn.addEventListener('click', function(){
-    var v = AFSound.set(!AFSound.on); paint(); if(v) AFSound.relay();
-  });
-  paint();
+  AFSound.set(true);   /* the page is never silent; there is no switch */
 
   /* the page's own noises: cards tick on hover and clunk on the way out,
      certificates stamp open and paper closed, the theme switch relays. */
